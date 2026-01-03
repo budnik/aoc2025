@@ -21,6 +21,7 @@ end.sort_by!(&:first)
 a = [ranges.first]
 ranges.each_with_index do |r, i|
   if a[-1].include? r.first
+
     a[-1] = [a[-1].min, r.min].min .. [a[-1].max, r.max].max
   else
     a.push r
